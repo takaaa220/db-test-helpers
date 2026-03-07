@@ -3,6 +3,9 @@ name = "db-test-helpers-mongo"
 version = "0.1.0"
 description = "MongoDB adapter for db-test-helpers"
 license = "MIT"
+readme = "README.md"
+authors = [{ name = "takaaa220" }]
+keywords = ["testing", "database", "mongodb", "test-helpers"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -17,11 +20,19 @@ dependencies = [
     "pymongo>=4.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/takaaa220/db-test-helpers"
+Repository = "https://github.com/takaaa220/db-test-helpers"
+Issues = "https://github.com/takaaa220/db-test-helpers/issues"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
     "ruff>=0.8",
 ]
+
+[tool.uv.sources]
+db-test-helpers = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

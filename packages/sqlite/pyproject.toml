@@ -3,6 +3,9 @@ name = "db-test-helpers-sqlite"
 version = "0.1.0"
 description = "SQLite adapter for db-test-helpers"
 license = "MIT"
+readme = "README.md"
+authors = [{ name = "takaaa220" }]
+keywords = ["testing", "database", "sqlite", "test-helpers"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -15,6 +18,11 @@ requires-python = ">=3.12"
 dependencies = [
     "db-test-helpers>=0.1.0,<0.2.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/takaaa220/db-test-helpers"
+Repository = "https://github.com/takaaa220/db-test-helpers"
+Issues = "https://github.com/takaaa220/db-test-helpers/issues"
 
 [project.optional-dependencies]
 dev = [

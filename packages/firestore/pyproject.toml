@@ -3,6 +3,9 @@ name = "db-test-helpers-firestore"
 version = "0.1.0"
 description = "Firestore adapter for db-test-helpers"
 license = "MIT"
+readme = "README.md"
+authors = [{ name = "takaaa220" }]
+keywords = ["testing", "database", "firestore", "test-helpers"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -16,6 +19,11 @@ dependencies = [
     "db-test-helpers>=0.1.0,<0.2.0",
     "google-cloud-firestore>=2.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/takaaa220/db-test-helpers"
+Repository = "https://github.com/takaaa220/db-test-helpers"
+Issues = "https://github.com/takaaa220/db-test-helpers/issues"
 
 [project.optional-dependencies]
 dev = [
