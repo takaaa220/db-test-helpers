@@ -1,0 +1,4 @@
+users:
+  - __document_id__: "$var(uid)"
+    name: "$var(username)"
+    age: "$and($gt(0),$lt(100))"

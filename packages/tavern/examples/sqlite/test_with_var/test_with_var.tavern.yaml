@@ -1,0 +1,26 @@
+---
+test_name: $var() を使った変数展開テスト (SQLite)
+marks:
+  - usefixtures:
+      - api_url
+  - db_seed:
+      - files:
+          - test_with_var/fixture.yaml
+        variables:
+          uid: "test-user-123"
+          username: "Alice"
+stages:
+  - name: 変数展開されたデータを検証
+    request:
+      url: "{api_url}/users"
+      method: GET
+    response:
+      status_code: 200
+      verify_response_with:
+        function: db_test_helpers.tavern:verify_db
+        extra_kwargs:
+          files:
+            - test_with_var/expected.yaml
+          variables:
+            uid: "test-user-123"
+            username: "Alice"

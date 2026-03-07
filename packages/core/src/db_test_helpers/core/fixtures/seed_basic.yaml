@@ -1,0 +1,18 @@
+users:
+  - __document_id__: "user-1"
+    name: "Alice"
+    age: 30
+    tags:
+      - "admin"
+      - "user"
+    profile:
+      city: "Tokyo"
+      zip: "100-0001"
+  - __document_id__: "user-2"
+    name: "Bob"
+    age: 25
+    tags:
+      - "user"
+    profile:
+      city: "Osaka"
+      zip: "530-0001"

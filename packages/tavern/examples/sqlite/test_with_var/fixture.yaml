@@ -1,0 +1,4 @@
+users:
+  - id: "$var(uid)"
+    name: "$var(username)"
+    age: 30

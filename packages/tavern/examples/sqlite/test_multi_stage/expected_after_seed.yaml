@@ -1,0 +1,4 @@
+users:
+  - id: "user-1"
+    name: "Alice"
+    age: 30

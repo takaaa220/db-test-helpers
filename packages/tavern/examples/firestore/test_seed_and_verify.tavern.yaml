@@ -1,0 +1,20 @@
+---
+test_name: db_seed でシードし verify_db で検証 (Firestore)
+marks:
+  - usefixtures:
+      - api_url
+  - db_seed:
+      - files:
+          - fixtures/seed_users.yaml
+stages:
+  - name: API を呼び出して DB 状態を検証
+    request:
+      url: "{api_url}/users"
+      method: GET
+    response:
+      status_code: 200
+      verify_response_with:
+        function: db_test_helpers.tavern:verify_db
+        extra_kwargs:
+          files:
+            - expected/users.yaml

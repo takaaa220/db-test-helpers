@@ -1,0 +1,18 @@
+users:
+  - __document_id__: "$any()"
+    name: "$not($eq(Charlie))"
+    age: "$gt(0)"
+    tags:
+      - "$any()"
+    profile:
+      city: "$or($eq(Tokyo),$eq(Osaka))"
+      zip: "$any()"
+  - __document_id__: "$any()"
+    name: "$not($eq(Charlie))"
+    age: "$gt(0)"
+    tags:
+      - "$any()"
+      - "$any()"
+    profile:
+      city: "$or($eq(Tokyo),$eq(Osaka))"
+      zip: "$any()"

@@ -1,0 +1,43 @@
+[project]
+name = "db-test-helpers-workspace"
+version = "0.0.0"
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "tavern>=2.0",
+    "db-test-helpers",
+    "db-test-helpers-firestore",
+    "db-test-helpers-mongo",
+    "db-test-helpers-postgres",
+    "db-test-helpers-sqlite",
+    "db-test-helpers-rtdb",
+    "db-test-helpers-mysql",
+    "db-test-helpers-tavern",
+]
+
+[tool.uv.sources]
+db-test-helpers = { workspace = true }
+db-test-helpers-firestore = { workspace = true }
+db-test-helpers-mongo = { workspace = true }
+db-test-helpers-postgres = { workspace = true }
+db-test-helpers-sqlite = { workspace = true }
+db-test-helpers-rtdb = { workspace = true }
+db-test-helpers-mysql = { workspace = true }
+db-test-helpers-tavern = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages"]
+python_files = ["*_test.py"]
+python_classes = ["Test"]
+python_functions = ["test_*"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120

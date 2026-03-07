@@ -1,0 +1,5 @@
+users:
+  - __document_id__: "$any()"
+    name: "Bob"
+  - __document_id__: "$any()"
+    name: "Alice"

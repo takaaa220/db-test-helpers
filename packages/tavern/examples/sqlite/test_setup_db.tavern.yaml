@@ -1,0 +1,28 @@
+---
+test_name: setup_db でステージ途中に DB シード (SQLite)
+marks:
+  - usefixtures:
+      - api_url
+stages:
+  - name: API 呼び出し後に setup_db でシード投入
+    request:
+      url: "{api_url}/init"
+      method: POST
+    response:
+      status_code: 201
+      verify_response_with:
+        function: db_test_helpers.tavern:setup_db
+        extra_kwargs:
+          files:
+            - fixtures/seed_users.yaml
+  - name: シードされたデータを verify_db で検証
+    request:
+      url: "{api_url}/users"
+      method: GET
+    response:
+      status_code: 200
+      verify_response_with:
+        function: db_test_helpers.tavern:verify_db
+        extra_kwargs:
+          files:
+            - expected/users.yaml

@@ -1,0 +1,42 @@
+---
+test_name: 複数ステージで DB 操作と検証 (SQLite)
+marks:
+  - usefixtures:
+      - api_url
+  - db_seed:
+      - files:
+          - test_multi_stage/fixture.yaml
+stages:
+  - name: 初期シード後のデータを検証
+    request:
+      url: "{api_url}/users"
+      method: GET
+    response:
+      status_code: 200
+      verify_response_with:
+        function: db_test_helpers.tavern:verify_db
+        extra_kwargs:
+          files:
+            - test_multi_stage/expected_after_seed.yaml
+  - name: setup_db で追加データを投入
+    request:
+      url: "{api_url}/add"
+      method: POST
+    response:
+      status_code: 201
+      verify_response_with:
+        function: db_test_helpers.tavern:setup_db
+        extra_kwargs:
+          files:
+            - test_multi_stage/additional.yaml
+  - name: 追加シード後のデータを検証
+    request:
+      url: "{api_url}/users"
+      method: GET
+    response:
+      status_code: 200
+      verify_response_with:
+        function: db_test_helpers.tavern:verify_db
+        extra_kwargs:
+          files:
+            - test_multi_stage/expected_after_setup.yaml
