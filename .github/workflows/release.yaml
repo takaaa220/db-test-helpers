@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  check-version:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify tag matches package versions
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          echo "Release tag version: $TAG"
+          FAILED=0
+          for toml in packages/*/pyproject.toml; do
+            VERSION=$(grep -m1 '^version' "$toml" | sed 's/.*"\(.*\)".*/\1/')
+            PKG=$(basename "$(dirname "$toml")")
+            if [ "$VERSION" != "$TAG" ]; then
+              echo "::error::Version mismatch in $PKG: pyproject.toml=$VERSION, tag=$TAG"
+              FAILED=1
+            else
+              echo "OK: $PKG=$VERSION"
+            fi
+          done
+          if [ "$FAILED" = "1" ]; then
+            exit 1
+          fi
+
+  build:
+    needs: check-version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        package:
+          - db-test-helpers
+          - db-test-helpers-firestore
+          - db-test-helpers-rtdb
+          - db-test-helpers-mongo
+          - db-test-helpers-postgres
+          - db-test-helpers-mysql
+          - db-test-helpers-sqlite
+          - db-test-helpers-dynamodb
+          - db-test-helpers-tavern
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv build --package ${{ matrix.package }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.package }}
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: dist-*
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

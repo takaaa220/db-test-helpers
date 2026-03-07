@@ -493,6 +493,7 @@ source = { virtual = "." }
 [package.dev-dependencies]
 dev = [
     { name = "db-test-helpers" },
+    { name = "db-test-helpers-dynamodb" },
     { name = "db-test-helpers-firestore" },
     { name = "db-test-helpers-mongo" },
     { name = "db-test-helpers-mysql" },
@@ -510,6 +511,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "db-test-helpers", editable = "packages/core" },
+    { name = "db-test-helpers-dynamodb", editable = "packages/dynamodb" },
     { name = "db-test-helpers-firestore", editable = "packages/firestore" },
     { name = "db-test-helpers-mongo", editable = "packages/mongo" },
     { name = "db-test-helpers-mysql", editable = "packages/mysql" },

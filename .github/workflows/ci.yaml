@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "LICENSE"]
+  pull_request:
+    branches: [main]
+    paths-ignore: ["**.md", "LICENSE"]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv run ruff check packages/
+
+  test-core:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync
+      - run: uv run pytest packages/core/
+      - run: uv run pytest packages/sqlite/
+      - run: uv run pytest packages/tavern/src/
+      - run: uv run pytest packages/tavern/examples/sqlite/
+
+  test-firebase:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync
+      - run: docker compose up -d --wait firestore
+      - run: uv run pytest packages/firestore/
+      - run: uv run pytest packages/rtdb/
+      - run: uv run pytest packages/tavern/examples/firestore/
+
+  test-databases:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - run: uv sync
+      - run: docker compose up -d --wait postgres mysql mongo dynamodb
+      - run: uv run pytest packages/postgres/
+      - run: uv run pytest packages/mysql/
+      - run: uv run pytest packages/mongo/
+      - run: uv run pytest packages/dynamodb/

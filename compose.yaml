@@ -6,11 +6,21 @@ services:
       - "${FIRESTORE_PORT:-8080}:8080"
       - "${FIREBASE_UI_PORT:-4000}:4000"
       - "${RTDB_PORT:-9000}:9000"
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/localhost/8080' && timeout 2 bash -c '</dev/tcp/localhost/9000'"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
 
   mongo:
     image: mongo:7
     ports:
       - "${MONGO_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand({ping:1})", "--quiet"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   postgres:
     image: postgres:16-alpine
@@ -20,6 +30,11 @@ services:
       POSTGRES_USER: test
       POSTGRES_PASSWORD: test
       POSTGRES_DB: testdb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d testdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   mysql:
     image: mysql:8.0
@@ -32,6 +47,16 @@ services:
       MYSQL_DATABASE: testdb
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    ports:
+      - "${DYNAMODB_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/localhost/8000'"]
       interval: 5s
       timeout: 5s
       retries: 10

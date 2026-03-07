@@ -14,7 +14,7 @@ from db_test_helpers.tavern import configure, reset
 
 @pytest.fixture(scope="session")
 def firestore_client():
-    port = os.environ.get("FIRESTORE_PORT", "8530")
+    port = os.environ.get("FIRESTORE_PORT", "8080")
     os.environ.setdefault("FIRESTORE_EMULATOR_HOST", f"localhost:{port}")
     return firestore.Client(project="demo-project")
 

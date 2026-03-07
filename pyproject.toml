@@ -15,6 +15,7 @@ dev = [
     "db-test-helpers-sqlite",
     "db-test-helpers-rtdb",
     "db-test-helpers-mysql",
+    "db-test-helpers-dynamodb",
     "db-test-helpers-tavern",
 ]
 
@@ -26,6 +27,7 @@ db-test-helpers-postgres = { workspace = true }
 db-test-helpers-sqlite = { workspace = true }
 db-test-helpers-rtdb = { workspace = true }
 db-test-helpers-mysql = { workspace = true }
+db-test-helpers-dynamodb = { workspace = true }
 db-test-helpers-tavern = { workspace = true }
 
 [tool.uv.workspace]
