@@ -6,6 +6,7 @@ from datetime import date, datetime
 
 import pytest
 
+from db_test_helpers.core._errors import UnsupportedError
 from db_test_helpers.mysql._adapter import MysqlAdapter, _quote_identifier
 
 
@@ -29,7 +30,7 @@ class TestDocumentIdGuard:
         from unittest.mock import MagicMock
 
         adapter = MysqlAdapter(MagicMock())
-        with pytest.raises(ValueError, match="MysqlAdapter does not support __document_id__"):
+        with pytest.raises(UnsupportedError, match="MysqlAdapter does not support __document_id__"):
             adapter.write_record("t", "", {"__document_id__": "abc", "name": "Alice"})
 
 
@@ -59,16 +60,12 @@ class TestWriteRecord:
         cursor.close()
         assert len(rows) == 2
 
-    def test_write_ignores_parent_path(self, conn):
-        adapter = MysqlAdapter(conn)
-        result = adapter.write_record("users", "some/parent/path", {"name": "Alice", "age": 30})
+    def test_write_rejects_non_empty_parent_path(self):
+        from unittest.mock import MagicMock
 
-        assert result["name"] == "Alice"
-        cursor = conn.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM users")
-        rows = cursor.fetchall()
-        cursor.close()
-        assert len(rows) == 1
+        adapter = MysqlAdapter(MagicMock())
+        with pytest.raises(UnsupportedError, match="does not support parent_path"):
+            adapter.write_record("users", "some/parent/path", {"name": "Alice", "age": 30})
 
 
 class TestReadRecords:
@@ -150,6 +147,13 @@ class TestReadRecords:
         result = adapter.read_records("users", "")
         assert result[0]["email"] is None
 
+    def test_read_rejects_non_empty_parent_path(self):
+        from unittest.mock import MagicMock
+
+        adapter = MysqlAdapter(MagicMock())
+        with pytest.raises(UnsupportedError, match="does not support parent_path"):
+            adapter.read_records("users", "some/parent/path")
+
 
 class TestClearGroup:
     def test_clear_deletes_all_rows(self, conn):
@@ -162,11 +166,9 @@ class TestClearGroup:
         result = adapter.read_records("users", "")
         assert result == []
 
-    def test_clear_ignores_parent_path(self, conn):
-        adapter = MysqlAdapter(conn)
-        adapter.write_record("users", "", {"name": "Alice", "age": 30})
+    def test_clear_rejects_non_empty_parent_path(self):
+        from unittest.mock import MagicMock
 
-        adapter.clear_group("users", "some/parent/path")
-
-        result = adapter.read_records("users", "")
-        assert result == []
+        adapter = MysqlAdapter(MagicMock())
+        with pytest.raises(UnsupportedError, match="does not support parent_path"):
+            adapter.clear_group("users", "some/parent/path")

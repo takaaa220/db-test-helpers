@@ -6,7 +6,7 @@ import sqlite3
 
 import pytest
 
-from db_test_helpers.core import Config, set_db_data, verify_db_data
+from db_test_helpers.core import Config, UnsupportedError, set_db_data, verify_db_data
 from db_test_helpers.sqlite import SqliteAdapter
 
 
@@ -63,7 +63,7 @@ class TestE2eDsl:
 users:
   - name: "$var(user_name)"
     role: "admin"
-  - name: "$any()"
+  - name: "Bob"
     role: "member"
 """
         )
@@ -138,5 +138,5 @@ users:
 """
         )
         adapter = SqliteAdapter(conn)
-        with pytest.raises(NotImplementedError):
+        with pytest.raises(UnsupportedError):
             set_db_data(adapter, str(seed))

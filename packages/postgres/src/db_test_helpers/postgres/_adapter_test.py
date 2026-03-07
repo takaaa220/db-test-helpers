@@ -5,6 +5,7 @@ from __future__ import annotations
 import psycopg
 import pytest
 
+from db_test_helpers.core._errors import UnsupportedError
 from db_test_helpers.postgres._adapter import PostgresAdapter
 
 
@@ -28,8 +29,31 @@ class TestDocumentIdGuard:
         from unittest.mock import MagicMock
 
         adapter = PostgresAdapter(MagicMock())
-        with pytest.raises(ValueError, match="PostgresAdapter does not support __document_id__"):
+        with pytest.raises(UnsupportedError, match="PostgresAdapter does not support __document_id__"):
             adapter.write_record("t", "", {"__document_id__": "abc", "name": "Alice"})
+
+
+class TestParentPathGuard:
+    def test_clear_group_rejects_non_empty_parent_path(self):
+        from unittest.mock import MagicMock
+
+        adapter = PostgresAdapter(MagicMock())
+        with pytest.raises(UnsupportedError, match="does not support parent_path"):
+            adapter.clear_group("t", "some/path")
+
+    def test_write_record_rejects_non_empty_parent_path(self):
+        from unittest.mock import MagicMock
+
+        adapter = PostgresAdapter(MagicMock())
+        with pytest.raises(UnsupportedError, match="does not support parent_path"):
+            adapter.write_record("t", "some/path", {"x": 1})
+
+    def test_read_records_rejects_non_empty_parent_path(self):
+        from unittest.mock import MagicMock
+
+        adapter = PostgresAdapter(MagicMock())
+        with pytest.raises(UnsupportedError, match="does not support parent_path"):
+            adapter.read_records("t", "some/path")
 
 
 class TestClearGroup:

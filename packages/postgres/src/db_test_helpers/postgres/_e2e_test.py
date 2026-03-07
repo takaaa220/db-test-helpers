@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from db_test_helpers.core import Config, set_db_data, verify_db_data
+from db_test_helpers.core import Config, UnsupportedError, set_db_data, verify_db_data
 from db_test_helpers.postgres import PostgresAdapter
 
 
@@ -82,7 +82,7 @@ users:
 """
         )
         adapter = PostgresAdapter(conn)
-        with pytest.raises(NotImplementedError, match="does not support __children__"):
+        with pytest.raises(UnsupportedError, match="does not support __children__"):
             set_db_data(adapter, str(seed))
 
 

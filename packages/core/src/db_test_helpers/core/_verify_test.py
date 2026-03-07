@@ -6,6 +6,7 @@ from typing import Any
 
 import pytest
 
+from db_test_helpers.core._errors import UnsupportedError
 from db_test_helpers.core._types import Config
 from db_test_helpers.core._verify import MatchError, verify_db_data
 
@@ -421,7 +422,7 @@ users:
         - title: "Hello"
 """)
         adapter = FlatAdapter({"users": [{"name": "Alice"}]})
-        with pytest.raises(TypeError, match="does not support __children__"):
+        with pytest.raises(UnsupportedError, match="does not support __children__"):
             verify_db_data(adapter, str(yaml_file))
 
     def test_flat_adapter_without_children_works(self, tmp_path):

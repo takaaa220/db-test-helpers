@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from db_test_helpers.core import Config, set_db_data, verify_db_data
+from db_test_helpers.core import Config, UnsupportedError, set_db_data, verify_db_data
 from db_test_helpers.mysql import MysqlAdapter
 
 
@@ -70,7 +70,7 @@ users:
 
 
 class TestE2eChildren:
-    def test_children_as_separate_tables(self, conn, tmp_path):
+    def test_children_raises_not_implemented(self, conn, tmp_path):
         seed = tmp_path / "seed.yaml"
         seed.write_text(
             """\
@@ -83,29 +83,9 @@ users:
           body: "World"
 """
         )
-        expected_users = tmp_path / "expected.yaml"
-        expected_users.write_text(
-            """\
-users:
-  - id: "$any()"
-    name: "Alice"
-    age: 30
-    email: null
-    score: null
-    created_at: null
-    birth_date: null
-    login_time: null
-    bio: null
-posts:
-  - id: "$any()"
-    title: "Hello"
-    body: "World"
-    user_name: null
-"""
-        )
         adapter = MysqlAdapter(conn)
-        set_db_data(adapter, str(seed))
-        verify_db_data(adapter, str(expected_users))
+        with pytest.raises(UnsupportedError, match="does not support __children__"):
+            set_db_data(adapter, str(seed))
 
 
 class TestE2eDsl:

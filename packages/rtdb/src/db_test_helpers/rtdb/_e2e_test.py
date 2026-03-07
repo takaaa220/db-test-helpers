@@ -105,8 +105,7 @@ class TestE2eDsl:
 users:
   - __document_id__: "$var(uid)"
     name: "Alice"
-  - __document_id__: "$any()"
-    name: "Bob"
+  - name: "Bob"
 """
         )
         expected = tmp_path / "expected.yaml"

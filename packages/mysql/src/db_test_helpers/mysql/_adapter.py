@@ -8,6 +8,13 @@ from typing import Any
 
 from mysql.connector import MySQLConnection
 
+from db_test_helpers.core._errors import UnsupportedError
+
+
+def _check_parent_path(parent_path: str) -> None:
+    if parent_path:
+        raise UnsupportedError("MysqlAdapter does not support parent_path")
+
 
 def _quote_identifier(name: str) -> str:
     if not name:
@@ -26,6 +33,7 @@ class MysqlAdapter:
         self._conn = conn
 
     def clear_group(self, group: str, parent_path: str) -> None:
+        _check_parent_path(parent_path)
         cursor = self._conn.cursor()
         try:
             cursor.execute(f"DELETE FROM {_quote_identifier(group)}")
@@ -37,8 +45,9 @@ class MysqlAdapter:
             cursor.close()
 
     def write_record(self, group: str, parent_path: str, data: dict[str, Any]) -> dict[str, Any]:
+        _check_parent_path(parent_path)
         if "__document_id__" in data:
-            raise ValueError("MysqlAdapter does not support __document_id__")
+            raise UnsupportedError("MysqlAdapter does not support __document_id__")
         data = dict(data)
         columns = list(data.keys())
         values = list(data.values())
@@ -57,6 +66,7 @@ class MysqlAdapter:
         return data
 
     def read_records(self, group: str, parent_path: str) -> list[dict[str, Any]]:
+        _check_parent_path(parent_path)
         cursor = self._conn.cursor(dictionary=True)
         try:
             cursor.execute(f"SELECT * FROM {_quote_identifier(group)}")

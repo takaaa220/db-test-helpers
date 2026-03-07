@@ -3,9 +3,11 @@
 ## Start Emulators
 
 ```bash
-./scripts/gen-env-test.sh
-export $(cat .env.test | xargs)
 docker compose up -d --wait
+
+# if develop with parallel
+./scripts/gen-env-test.sh
+docker compose up --env-file=.env.test -d --wait
 ```
 
 ## Run Tests

@@ -2,6 +2,7 @@ import sqlite3
 
 import pytest
 
+from db_test_helpers.core._errors import UnsupportedError
 from db_test_helpers.sqlite import SqliteAdapter
 from db_test_helpers.sqlite._adapter import _quote_identifier
 
@@ -21,24 +22,24 @@ class TestQuoteIdentifier:
 class TestDocumentIdGuard:
     def test_rejects_document_id(self, conn: sqlite3.Connection):
         adapter = SqliteAdapter(conn)
-        with pytest.raises(ValueError, match="SqliteAdapter does not support __document_id__"):
+        with pytest.raises(UnsupportedError, match="SqliteAdapter does not support __document_id__"):
             adapter.write_record("t", "", {"__document_id__": "abc", "name": "Alice"})
 
 
 class TestParentPathGuard:
     def test_clear_group_rejects_non_empty_parent_path(self, conn: sqlite3.Connection):
         adapter = SqliteAdapter(conn)
-        with pytest.raises(NotImplementedError):
+        with pytest.raises(UnsupportedError):
             adapter.clear_group("t", "some/path")
 
     def test_write_record_rejects_non_empty_parent_path(self, conn: sqlite3.Connection):
         adapter = SqliteAdapter(conn)
-        with pytest.raises(NotImplementedError):
+        with pytest.raises(UnsupportedError):
             adapter.write_record("t", "some/path", {"x": 1})
 
     def test_read_records_rejects_non_empty_parent_path(self, conn: sqlite3.Connection):
         adapter = SqliteAdapter(conn)
-        with pytest.raises(NotImplementedError):
+        with pytest.raises(UnsupportedError):
             adapter.read_records("t", "some/path")
 
 

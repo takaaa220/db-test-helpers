@@ -39,6 +39,7 @@ python_files = ["*_test.py"]
 python_classes = ["Test"]
 python_functions = ["test_*"]
 addopts = "--import-mode=importlib"
+consider_namespace_packages = true
 
 [tool.ruff]
 target-version = "py312"

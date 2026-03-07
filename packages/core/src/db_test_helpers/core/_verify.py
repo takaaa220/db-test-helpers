@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from db_test_helpers.core._errors import UnsupportedError
 from db_test_helpers.core._matchers import is_dsl_string, parse_matcher
 from db_test_helpers.core._parse import ParsedGroup, ParsedRecord, parse_yaml
 from db_test_helpers.core._types import Config, DatabaseAdapter, HierarchicalAdapter
@@ -24,7 +25,7 @@ def verify_db_data(adapter: DatabaseAdapter, filepath: str | Path, config: Confi
 
     Raises:
         AssertionError: If record counts or field values do not match.
-        TypeError: If ``__children__`` is used but the adapter does not
+        UnsupportedError: If ``__children__`` is used but the adapter does not
             implement ``HierarchicalAdapter``.
     """
     groups = parse_yaml(filepath)
@@ -52,7 +53,7 @@ def _verify_groups(
         for expected_record, actual_data in pairs:
             if expected_record.children:
                 if not isinstance(adapter, HierarchicalAdapter):
-                    raise TypeError(
+                    raise UnsupportedError(
                         f"{type(adapter).__name__} does not support __children__"
                     )
                 child_path = adapter.build_child_path(parent_path, group.name, actual_data)
